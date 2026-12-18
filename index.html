@@ -45,7 +45,13 @@ h2::after{content:"";display:block;width:56px;height:1px;background:var(--gold);
 .templates button{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;letter-spacing:.05em;padding:10px 20px;border-radius:999px;cursor:pointer;transition:.25s}
 .templates button:hover{border-color:var(--gold)}
 .templates button.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy);box-shadow:inset 0 -3px 0 var(--turq)}
-.canvasWrap{position:relative;max-width:520px;margin:0 auto;aspect-ratio:1;background:#fff;border:1px solid var(--line);outline:6px solid #f6e3e7;overflow:hidden;touch-action:none}
+.zoomBar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:0 auto 12px}
+.zoomBar button{border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;letter-spacing:.04em;padding:9px 16px;border-radius:999px;cursor:pointer;transition:.25s;font-family:inherit}
+.zoomBar button:hover{border-color:var(--gold);color:var(--rose)}
+.zoomBar button:disabled{opacity:.35;cursor:default}
+.zoomLvl{min-width:52px;text-align:center;font-weight:700;color:var(--burgundy)}
+.zoomView{max-width:520px;margin:0 auto;overflow:auto;max-height:min(92vw,540px);outline:6px solid #f6e3e7;background:#fff;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.canvasWrap{position:relative;width:100%;margin:0;aspect-ratio:1;background:#fff;border:1px solid var(--line);overflow:hidden;touch-action:none}
 .canvasWrap canvas{position:absolute;inset:0;width:100%;height:100%}.canvasWrap canvas[id^="line"]{pointer-events:none}
 .palette{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:22px 0}
 .swatch{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;transition:.2s}
@@ -121,28 +127,28 @@ footer .byline{color:var(--gold2)}
 </div></section>
 <section id="studio"><h2 data-i="stT"></h2><p class="sub" data-i="stS"></p>
 <div class="studio"><div class="templates" id="tplBtns"></div>
-<div class="canvasWrap"><canvas id="paint1" width="800" height="800"></canvas><canvas id="line1" width="800" height="800"></canvas></div>
+<div class="zoomBar" data-zoombar="1"><button type="button" data-z="out" aria-label="Zooma ut">− Zooma ut</button><span class="zoomLvl">100%</span><button type="button" data-z="in" aria-label="Zooma in">+ Zooma in</button><button type="button" data-z="reset">Återställ</button></div><div class="zoomView" id="zoomView1"><div class="canvasWrap" id="wrap1"><canvas id="paint1" width="800" height="800"></canvas><canvas id="line1" width="800" height="800"></canvas></div></div>
 <div class="palette" id="pal1"></div>
 <div class="tools"><label data-i="brush"></label><input type="range" id="size1" min="4" max="60" value="18">
 <button id="undo1" data-i="undo"></button><button id="clear1" data-i="clear"></button><button class="btn" id="dl1" data-i="download"></button></div>
 <p class="sub" style="margin-top:14px" data-i="sampleNote"></p></div></section>
 <section id="dress"><h2 data-i="drT"></h2><p class="sub" data-i="drS"></p>
 <div class="studio">
-<div class="canvasWrap"><canvas id="paint2" width="800" height="800"></canvas><canvas id="line2" width="800" height="800"></canvas></div>
+<div class="zoomBar" data-zoombar="2"><button type="button" data-z="out" aria-label="Zooma ut">− Zooma ut</button><span class="zoomLvl">100%</span><button type="button" data-z="in" aria-label="Zooma in">+ Zooma in</button><button type="button" data-z="reset">Återställ</button></div><div class="zoomView" id="zoomView2"><div class="canvasWrap" id="wrap2"><canvas id="paint2" width="800" height="800"></canvas><canvas id="line2" width="800" height="800"></canvas></div></div>
 <div class="palette" id="pal2"></div>
 <div class="tools"><label data-i="brush"></label><input type="range" id="size2" min="4" max="60" value="22">
 <button id="undo2" data-i="undo"></button><button id="clear2" data-i="clear"></button><button class="btn" id="dl2" data-i="download"></button></div>
 </div></section>
 <section id="studio2"><h2>Färgläggningssamling 2</h2><p class="sub">En andra samling med detaljerade motiv — djur, natur och mode. Välj ett motiv och färglägg direkt i webbläsaren.</p>
 <div class="studio"><div class="templates" id="tplBtns2"></div>
-<div class="canvasWrap"><canvas id="paint3" width="800" height="800"></canvas><canvas id="line3" width="800" height="800"></canvas></div>
+<div class="zoomBar" data-zoombar="3"><button type="button" data-z="out" aria-label="Zooma ut">− Zooma ut</button><span class="zoomLvl">100%</span><button type="button" data-z="in" aria-label="Zooma in">+ Zooma in</button><button type="button" data-z="reset">Återställ</button></div><div class="zoomView" id="zoomView3"><div class="canvasWrap" id="wrap3"><canvas id="paint3" width="800" height="800"></canvas><canvas id="line3" width="800" height="800"></canvas></div></div>
 <div class="palette" id="pal3"></div>
 <div class="tools"><label data-i="brush"></label><input type="range" id="size3" min="4" max="60" value="18">
 <button id="undo3" data-i="undo"></button><button id="clear3" data-i="clear"></button><button class="btn" id="dl3" data-i="download"></button></div>
 <p class="sub" style="margin-top:14px" data-i="sampleNote"></p></div></section>
 <section id="studio3"><h2>Färgläggningssamling 3</h2><p class="sub">En tredje samling från Janas egna idéer — lilja, pepparkaka, snö och höst. Välj ett motiv och färglägg direkt i webbläsaren.</p>
 <div class="studio"><div class="templates" id="tplBtns3"></div>
-<div class="canvasWrap"><canvas id="paint4" width="800" height="800"></canvas><canvas id="line4" width="800" height="800"></canvas></div>
+<div class="zoomBar" data-zoombar="4"><button type="button" data-z="out" aria-label="Zooma ut">− Zooma ut</button><span class="zoomLvl">100%</span><button type="button" data-z="in" aria-label="Zooma in">+ Zooma in</button><button type="button" data-z="reset">Återställ</button></div><div class="zoomView" id="zoomView4"><div class="canvasWrap" id="wrap4"><canvas id="paint4" width="800" height="800"></canvas><canvas id="line4" width="800" height="800"></canvas></div></div>
 <div class="palette" id="pal4"></div>
 <div class="tools"><label data-i="brush"></label><input type="range" id="size4" min="4" max="60" value="18">
 <button id="undo4" data-i="undo"></button><button id="clear4" data-i="clear"></button><button class="btn" id="dl4" data-i="download"></button></div>
@@ -498,9 +504,64 @@ let color=COLORS[0],drawing=false,last=null,history=[];const pal=document.getEle
 COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='swatch'+(i===0?' on':'');b.style.background=c;
 b.onclick=()=>{color=c;pal.querySelectorAll('.swatch').forEach(s=>s.classList.remove('on'));b.classList.add('on')};pal.appendChild(b)});
 function pos(e){const r=paint.getBoundingClientRect();return{x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*800/r.height}}
-paint.addEventListener('pointerdown',e=>{history.push(paint.toDataURL());if(history.length>25)history.shift();drawing=true;last=pos(e);paint.setPointerCapture(e.pointerId);
+/* Zoom 1x-3x: wrap width scales inside a scrollable viewport.
+   pos() uses getBoundingClientRect(), so painting stays correct at any zoom. */
+const wrap=paint.parentElement,view=wrap.parentElement;
+const bar=document.querySelector('[data-zoombar="'+paintId.slice(-1)+'"]');
+const lvl=bar.querySelector('.zoomLvl'),btnIn=bar.querySelector('[data-z="in"]'),btnOut=bar.querySelector('[data-z="out"]'),btnReset=bar.querySelector('[data-z="reset"]');
+let zoom=1;
+function applyZoom(z,ax,ay){
+  z=Math.max(1,Math.min(3,z));
+  const vr=view.getBoundingClientRect();
+  const ox=(ax==null?vr.left+view.clientWidth/2:ax)-vr.left;
+  const oy=(ay==null?vr.top+view.clientHeight/2:ay)-vr.top;
+  const oldW=wrap.offsetWidth||view.clientWidth;
+  const rx=(view.scrollLeft+ox)/oldW, ry=(view.scrollTop+oy)/oldW;
+  zoom=z;
+  wrap.style.width=(view.clientWidth*zoom)+'px';
+  const newW=wrap.offsetWidth;
+  view.scrollLeft=rx*newW-ox;
+  view.scrollTop=ry*newW-oy;
+  lvl.textContent=Math.round(zoom*100)+'%';
+  btnIn.disabled=zoom>=3; btnOut.disabled=zoom<=1; btnReset.disabled=zoom===1;
+}
+btnIn.onclick=()=>applyZoom(zoom*1.4);
+btnOut.onclick=()=>applyZoom(zoom/1.4);
+btnReset.onclick=()=>{applyZoom(1);view.scrollLeft=0;view.scrollTop=0};
+window.addEventListener('resize',()=>applyZoom(zoom));
+view.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();applyZoom(zoom*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)}},{passive:false});
+applyZoom(1);
+/* Pinch: two fingers zoom + pan; one finger paints. */
+const pointers=new Map();let pinch=null;
+function pinchDist(){const a=[...pointers.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+function pinchMid(){const a=[...pointers.values()];return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}}
+paint.addEventListener('pointerdown',e=>{
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){
+    drawing=false;
+    const prev=history.pop();
+    if(prev){const img=new Image();img.onload=()=>{ctx.clearRect(0,0,800,800);ctx.drawImage(img,0,0)};img.src=prev}
+    pinch={d:pinchDist(),z:zoom,mid:pinchMid()};
+  }
+},true);
+paint.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pointers.size===2){
+    const mid=pinchMid();
+    applyZoom(pinch.z*pinchDist()/pinch.d,mid.x,mid.y);
+    view.scrollLeft-=mid.x-pinch.mid.x;
+    view.scrollTop-=mid.y-pinch.mid.y;
+    pinch.mid=mid;
+  }
+},true);
+['pointerup','pointercancel'].forEach(ev=>paint.addEventListener(ev,e=>{
+  pointers.delete(e.pointerId);
+  if(pointers.size<2){pinch=null;drawing=false}
+},true));
+paint.addEventListener('pointerdown',e=>{if(pointers.size>1||pinch)return;history.push(paint.toDataURL());if(history.length>25)history.shift();drawing=true;last=pos(e);paint.setPointerCapture(e.pointerId);
 ctx.strokeStyle=color;ctx.lineWidth=document.getElementById(sizeId).value;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(last.x+.1,last.y+.1);ctx.stroke()});
-paint.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle=color;ctx.lineWidth=document.getElementById(sizeId).value;
+paint.addEventListener('pointermove',e=>{if(!drawing||pinch)return;const p=pos(e);ctx.strokeStyle=color;ctx.lineWidth=document.getElementById(sizeId).value;
 ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
 ['pointerup','pointercancel'].forEach(ev=>paint.addEventListener(ev,()=>drawing=false));
 document.getElementById(undoId).onclick=()=>{const prev=history.pop();if(!prev)return;const img=new Image();img.onload=()=>{ctx.clearRect(0,0,800,800);ctx.drawImage(img,0,0)};img.src=prev};
