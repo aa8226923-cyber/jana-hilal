@@ -46,6 +46,54 @@ input[type=range]{accent-color:var(--pink)}
 footer{background:#3a2430;color:#f6d7e4;text-align:center;padding:34px 16px;line-height:2}
 footer a{color:#ffd9e8;text-decoration:none;margin:0 6px;font-weight:600}footer .byline{color:var(--gold)}
 #installBtn{display:none;margin:14px auto}.note{font-size:.95rem;line-height:1.7}
+
+/* --- Kid-loved animations --- */
+.hero{overflow:hidden;isolation:isolate}
+.hero>*{position:relative;z-index:2}
+.hero .sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky span{position:absolute;bottom:-8%;opacity:0;animation:riseFloat linear infinite;will-change:transform,opacity}
+.sky span:nth-child(1){left:4%;font-size:1.5rem;animation-duration:11s}
+.sky span:nth-child(2){left:11%;font-size:1.1rem;animation-duration:14s;animation-delay:2s}
+.sky span:nth-child(3){left:18%;font-size:1.8rem;animation-duration:12s;animation-delay:5s}
+.sky span:nth-child(4){left:27%;font-size:1.2rem;animation-duration:15s;animation-delay:1s}
+.sky span:nth-child(5){left:36%;font-size:1.6rem;animation-duration:10s;animation-delay:7s}
+.sky span:nth-child(6){left:46%;font-size:1.1rem;animation-duration:13s;animation-delay:3s}
+.sky span:nth-child(7){left:55%;font-size:1.7rem;animation-duration:12s;animation-delay:6s}
+.sky span:nth-child(8){left:64%;font-size:1.2rem;animation-duration:14s;animation-delay:.5s}
+.sky span:nth-child(9){left:72%;font-size:1.9rem;animation-duration:11s;animation-delay:4s}
+.sky span:nth-child(10){left:80%;font-size:1.15rem;animation-duration:15s;animation-delay:8s}
+.sky span:nth-child(11){left:88%;font-size:1.6rem;animation-duration:12s;animation-delay:2.5s}
+.sky span:nth-child(12){left:94%;font-size:1.25rem;animation-duration:13s;animation-delay:6.5s}
+@keyframes riseFloat{0%{transform:translate3d(0,0,0) rotate(0deg) scale(.8);opacity:0}12%{opacity:.95}50%{transform:translate3d(18px,-46vh,0) rotate(24deg) scale(1.08)}88%{opacity:.9}100%{transform:translate3d(-14px,-92vh,0) rotate(-18deg) scale(.9);opacity:0}}
+.hero h1{background:linear-gradient(90deg,var(--deep),var(--pink),#ff9e5d,var(--gold),#4dc9ff,var(--pink),var(--deep));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:floaty 4s ease-in-out infinite,titleShimmer 5s linear infinite}
+@keyframes titleShimmer{to{background-position:220% center}}
+.mascot-row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,2vw,18px);margin:8px auto 0;min-height:74px}
+.mascot{font-size:clamp(2.4rem,8vw,4rem);line-height:1;filter:drop-shadow(0 8px 10px rgba(190,60,120,.25))}
+.mascot.pencil{animation:pencilBounce 1.15s ease-in-out infinite;transform-origin:50% 90%}
+.mascot.palette{animation:paletteWiggle 1.7s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes pencilBounce{0%,100%{transform:translateY(0) rotate(-9deg)}45%{transform:translateY(-24px) rotate(11deg)}70%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes paletteWiggle{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(10deg) translateY(-10px) scale(1.06)}}
+.rainbow{width:clamp(130px,34vw,230px);height:auto;animation:rainbowBob 3.2s ease-in-out infinite;overflow:visible}
+.rainbow path{fill:none;stroke-linecap:round;stroke-width:11;stroke-dasharray:340;stroke-dashoffset:340;animation:rainbowDraw 2.4s ease forwards}
+.rainbow path:nth-child(2){animation-delay:.18s}.rainbow path:nth-child(3){animation-delay:.36s}.rainbow path:nth-child(4){animation-delay:.54s}.rainbow path:nth-child(5){animation-delay:.72s}
+@keyframes rainbowDraw{to{stroke-dashoffset:0}}
+@keyframes rainbowBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.card:hover{transform:translateY(-12px) rotate(-1.4deg) scale(1.025);box-shadow:0 22px 44px rgba(190,60,120,.24)}
+.card:nth-child(2):hover{transform:translateY(-12px) rotate(1.4deg) scale(1.025)}
+.card:nth-child(3):hover{transform:translateY(-12px) rotate(-.7deg) scale(1.03)}
+.anim-ready .card{opacity:0;transform:translateY(42px) scale(.92) rotate(-2deg)}
+.anim-ready .card.pop{opacity:1;transform:translateY(0) scale(1) rotate(0);transition:opacity .55s ease,transform .65s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.anim-ready .card.pop:hover{transform:translateY(-12px) rotate(-1.4deg) scale(1.025)}
+.anim-ready .card.pop:nth-child(2):hover{transform:translateY(-12px) rotate(1.4deg) scale(1.025)}
+button,.btn,nav a{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s,filter .22s;-webkit-tap-highlight-color:transparent}
+button:hover,.btn:hover,nav a:hover{animation:btnBounce .55s ease-in-out;filter:brightness(1.06)}
+button:active,.btn:active,nav a:active{transform:scale(.92) rotate(-1deg)}
+@keyframes btnBounce{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.06) rotate(-1.5deg)}65%{transform:translateY(2px) scale(.97) rotate(1deg)}100%{transform:translateY(0) scale(1)}}
+.swatch:hover{animation:btnBounce .5s ease-in-out}
+.confetti-piece{position:fixed;z-index:9999;pointer-events:none;border-radius:3px;will-change:transform,opacity}
+@media (max-width:560px){.sky span:nth-child(even){display:none}.mascot-row{min-height:62px}.hero{padding-top:42px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.sky{display:none}.anim-ready .card{opacity:1;transform:none}.rainbow path{stroke-dashoffset:0}}
 </style></head><body>
 <header>
 <div class="brand"><b>🎨 Jana Hilal</b><span class="byline">AHMAD HILAL DESIGN</span></div>
@@ -53,8 +101,9 @@ footer a{color:#ffd9e8;text-decoration:none;margin:0 6px;font-weight:600}footer 
 <div class="langs" id="langs" style="display:none"></div>
 </header>
 <div class="hero">
+<div class="sky" aria-hidden="true"><span>⭐</span><span>💖</span><span>✨</span><span>🌸</span><span>💛</span><span>✨</span><span>⭐</span><span>💗</span><span>🌈</span><span>✨</span><span>💖</span><span>⭐</span></div>
 <span class="sparkle" style="top:30px;inset-inline-start:12%">✨</span><span class="sparkle" style="top:90px;inset-inline-end:14%;animation-delay:.7s">🌸</span><span class="sparkle" style="bottom:30px;inset-inline-start:20%;animation-delay:1.3s">⭐</span>
-<span class="badge" data-i="badge"></span><h1>Jana Hilal</h1><p data-i="hero"></p>
+<span class="badge" data-i="badge"></span><div class="mascot-row" aria-hidden="true"><span class="mascot pencil">✏️</span><svg class="rainbow" viewBox="0 0 220 118" role="img" aria-label=""><path d="M18 112 A92 92 0 0 1 202 112" stroke="#ff5d8f"/><path d="M34 112 A76 76 0 0 1 186 112" stroke="#ff9e5d"/><path d="M50 112 A60 60 0 0 1 170 112" stroke="#ffd95d"/><path d="M66 112 A44 44 0 0 1 154 112" stroke="#7ed957"/><path d="M82 112 A28 28 0 0 1 138 112" stroke="#4dc9ff"/></svg><span class="mascot palette">🎨</span></div><h1>Jana Hilal</h1><p data-i="hero"></p>
 <button class="btn" id="installBtn" data-i="install"></button>
 </div>
 <section id="gallery"><h2 data-i="gT"></h2><p class="sub" data-i="gS"></p>
@@ -161,4 +210,78 @@ let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('installBtn').style.display='inline-block'});
 document.getElementById('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* Kid-loved animation helpers */
+(function(){
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('anim-ready');
+  var cards=document.querySelectorAll('.card');
+  if(reduced||!('IntersectionObserver' in window)){
+    cards.forEach(function(c){c.classList.add('pop')});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var i=Array.prototype.indexOf.call(cards,entry.target);
+          entry.target.style.transitionDelay=((i%3)*0.12)+'s';
+          entry.target.classList.add('pop');
+          io.unobserve(entry.target);
+          setTimeout(function(){entry.target.style.transitionDelay='0s'},900);
+        }
+      });
+    },{threshold:0.16});
+    cards.forEach(function(c){io.observe(c)});
+  }
+  function confettiBurst(x,y){
+    if(reduced)return;
+    var colors=['#ff5d8f','#ff9e5d','#ffd95d','#7ed957','#4dc9ff','#7b61ff','#ff61d6','#00b8a9'];
+    var shapes=['⭐','💖','✨','🌸',''];
+    for(var i=0;i<76;i++){
+      var piece=document.createElement('span');
+      piece.className='confetti-piece';
+      var emoji=shapes[Math.floor(Math.random()*shapes.length)];
+      var size=7+Math.random()*10;
+      if(emoji){
+        piece.textContent=emoji;
+        piece.style.fontSize=(13+Math.random()*15)+'px';
+        piece.style.background='transparent';
+      }else{
+        piece.style.width=size+'px';
+        piece.style.height=(size*0.55)+'px';
+        piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+        if(Math.random()>0.55)piece.style.borderRadius='50%';
+      }
+      piece.style.left=x+'px';
+      piece.style.top=y+'px';
+      document.body.appendChild(piece);
+      var angle=Math.random()*Math.PI*2;
+      var distance=90+Math.random()*300;
+      var dx=Math.cos(angle)*distance;
+      var dy=Math.sin(angle)*distance-170-Math.random()*150;
+      var rot=(Math.random()*900-450)+'deg';
+      var anim=piece.animate([
+        {transform:'translate(-50%,-50%) rotate(0deg) scale(1)',opacity:1},
+        {transform:'translate(calc(-50% + '+(dx*0.65)+'px),calc(-50% + '+dy+'px)) rotate('+rot+') scale(1.08)',opacity:1,offset:0.62},
+        {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+(dy+330)+'px)) rotate('+rot+') scale(.75)',opacity:0}
+      ],{duration:1350+Math.random()*850,easing:'cubic-bezier(.17,.67,.35,1)'});
+      anim.onfinish=(function(el){return function(){el.remove()}})(piece);
+    }
+  }
+  function burstFrom(el){
+    if(!el)return;
+    var r=el.getBoundingClientRect();
+    confettiBurst(r.left+r.width/2,r.top+r.height/2);
+  }
+  ['dl1','dl2'].forEach(function(id){
+    var btn=document.getElementById(id);
+    if(btn)btn.addEventListener('click',function(){burstFrom(btn)});
+  });
+  var unlockBtn=document.getElementById('unlock');
+  var upPanel=document.getElementById('upPanel');
+  if(unlockBtn&&upPanel){
+    unlockBtn.addEventListener('click',function(){
+      if(upPanel.style.display==='block')burstFrom(unlockBtn);
+    });
+  }
+})();
 </script></body></html>
