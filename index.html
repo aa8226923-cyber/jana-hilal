@@ -529,7 +529,7 @@ document.querySelectorAll('[data-i]').forEach(el=>{const k=el.getAttribute('data
 document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=I18N[l][el.getAttribute('data-ph')]||'');
 document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));renderTplBtns()}
 setLang('sv');
-document.getElementById('unlock').onclick=()=>{if(document.getElementById('code').value.trim()===UPLOAD_CODE){
+document.getElementById('unlock').onclick=()=>{if(document.getElementById('code').value.trim().toLowerCase().replace(/[ _]/g,'')===UPLOAD_CODE.toLowerCase().replace(/[ _]/g,'')){
 document.getElementById('lockBox').style.display='none';document.getElementById('upPanel').style.display='block'}
 else document.getElementById('lockMsg').textContent=I18N[lang].wrong};
 const fileInput=document.getElementById('files');
