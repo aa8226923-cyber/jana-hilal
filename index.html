@@ -140,6 +140,13 @@ footer .byline{color:var(--gold2)}
 <div class="tools"><label data-i="brush"></label><input type="range" id="size3" min="4" max="60" value="18">
 <button id="undo3" data-i="undo"></button><button id="clear3" data-i="clear"></button><button class="btn" id="dl3" data-i="download"></button></div>
 <p class="sub" style="margin-top:14px" data-i="sampleNote"></p></div></section>
+<section id="studio3"><h2>Färgläggningssamling 3</h2><p class="sub">En tredje samling från Janas egna idéer — lilja, pepparkaka, snö och höst. Välj ett motiv och färglägg direkt i webbläsaren.</p>
+<div class="studio"><div class="templates" id="tplBtns3"></div>
+<div class="canvasWrap"><canvas id="paint4" width="800" height="800"></canvas><canvas id="line4" width="800" height="800"></canvas></div>
+<div class="palette" id="pal4"></div>
+<div class="tools"><label data-i="brush"></label><input type="range" id="size4" min="4" max="60" value="18">
+<button id="undo4" data-i="undo"></button><button id="clear4" data-i="clear"></button><button class="btn" id="dl4" data-i="download"></button></div>
+<p class="sub" style="margin-top:14px" data-i="sampleNote"></p></div></section>
 <section id="about"><h2 data-i="aT"></h2>
 <div class="about"><div class="txt"><p data-i="a1"></p><p data-i="a2"></p></div>
 <div class="txt" style="text-align:center"><div class="crafts">Teckning — Stickning — Sömnad</div><div class="symbols"><span class="emo">🧸🍪🦦🌺🐚</span></div><p data-i="a3"></p></div></div></section>
@@ -380,6 +387,106 @@ turtle:ORN()
 const TPL_SV={cat:'Katt',dress:'Aftonklänning',flower:'Bukett',house:'Hus',swan:'Svan',lily:'Lilja',anime:'Animeporträtt',cake:'Tårta',strawberry:'Jordgubbe',pixelheart:'Pixelhjärta',butterfly:'Fjäril',mermaid:'Sjöjungfru'};
 const TPL2_SV={fox:'Räv',owl:'Uggla',peacock:'Påfågel',horse:'Häst',ballerina:'Balettklänning',kimono:'Kimono',handbag:'Handväska',crown:'Krona',rosemandala:'Rosmandala',turtle:'Havssköldpadda'};
 
+/* Collection 3 — from Jana's own ideas, original detailed line art */
+const OUTLINES3={
+lily:ORN()
++P('M400 430 Q385 560 395 715 M400 430 Q455 545 520 640 M400 430 Q340 540 275 625',7)
++P('M400 455 Q300 400 235 255 Q360 255 400 375 Q445 250 570 245 Q505 405 400 455 Z',7)
++P('M400 455 Q255 455 150 360 Q235 300 330 345 Q270 250 300 140 Q390 225 400 360 Q415 220 505 135 Q540 255 475 350 Q575 300 655 365 Q550 460 400 455 Z',6)
++P('M400 440 Q370 320 400 180 Q430 320 400 440 M400 440 Q310 395 225 320 M400 440 Q495 395 580 325 M400 440 Q300 440 205 405 M400 440 Q505 440 600 405',4)
++P('M400 430 Q375 350 345 300 M400 430 Q395 340 385 285 M400 430 Q410 335 425 280 M400 430 Q435 355 465 305 M400 430 Q360 370 315 335 M400 430 Q445 375 490 340',4)
++CC(345,292,14,4)+CC(384,276,15,4)+CC(427,271,15,4)+CC(468,297,14,4)+CC(310,328,12,4)+CC(495,333,12,4)
++P('M395 610 Q285 585 205 660 Q300 705 395 660 M405 655 Q515 625 600 690 Q505 730 405 695',6)
++LF(250,560,120,-25)+LF(560,545,120,205)+FL(165,180,34,6)+FL(640,175,30,6)+DT(250,120,6)+DT(555,115,6)+DT(400,95,7),
+gingerbread:ORN()
++P('M400 105 Q520 105 525 225 Q528 300 470 330 L620 360 Q680 375 665 450 Q650 520 565 500 L500 485 L560 650 Q575 720 490 725 Q420 728 400 640 Q380 728 310 725 Q225 720 240 650 L300 485 L235 500 Q150 520 135 450 Q120 375 180 360 L330 330 Q272 300 275 225 Q280 105 400 105 Z',7)
++CC(345,215,17,4,'#333')+CC(455,215,17,4,'#333')+CC(300,265,24,4)+CC(500,265,24,4)
++P('M355 275 Q400 315 445 275 M365 288 Q400 310 435 288',5)
++BW(400,365,52)+CC(400,465,27,5)+CC(400,545,27,5)+HT(400,465,13)+ST(400,545,15)
++WV(255,345,685,16,3)+WV(455,545,685,16,3)
++P('M205 375 Q230 430 205 485 M595 375 Q570 430 595 485 M285 630 Q330 665 320 710 M515 630 Q470 665 480 710',4)
++RING(400,215,88,18,4)+ST(180,190,30)+ST(625,190,30)+HT(175,600,24)+HT(630,600,24)+DT(400,140,6)+DT(330,150,5)+DT(470,150,5),
+snowman:ORN()
++CC(400,285,125,7)+EE(400,545,185,170,7)+P('M285 430 Q400 485 515 430',5)
++P('M300 225 Q400 150 520 205 L545 255 Q400 205 275 265 Z',6)+P('M330 205 Q380 95 500 105 Q565 115 545 205',6)
++SC(330,500,175,34,5)+CC(545,105,42,6)+SC(510,580,88,24,4)+SC(505,585,122,24,4)
++CC(350,280,13,4,'#333')+CC(455,280,13,4,'#333')+P('M400 300 L505 330 L398 345 Q385 322 400 300 Z',6)+P('M420 312 L455 322 M415 330 L450 335',4)
++P('M345 365 Q400 400 455 365 M360 378 Q400 398 440 378',5)+CC(305,335,22,4)+CC(500,360,20,4)
++P('M300 405 Q400 455 505 405 L520 465 Q400 520 285 465 Z',6)+P('M455 450 L500 610 L420 625 L405 475',6)+P('M430 615 L430 650 M455 612 L455 648 M480 608 L480 644 M315 430 Q400 475 490 430',4)
++CC(360,545,20,5)+CC(360,620,20,5)+ST(360,545,11)+HT(360,620,10)
++P('M235 500 Q140 455 105 360 M135 405 L85 390 M145 435 L95 450 M565 500 Q665 460 700 370 M670 415 L720 400 M660 445 L710 460',6)
++EE(115,350,34,44,5,-20)+EE(695,360,34,44,5,20)+WV(90,710,725,22,7)+ST(150,150,28)+ST(655,150,28)+DT(210,230,6)+DT(600,245,6)+DT(180,620,6)+DT(625,625,6),
+pumpkin:ORN()
++EE(400,455,235,185,7)+EE(400,455,150,185,6)+EE(400,455,62,185,6)
++P('M400 270 Q390 180 465 150 Q525 130 520 195 Q515 240 465 225 Q500 205 485 175',7)+P('M400 270 Q350 240 300 265 M400 270 Q455 240 505 265',5)
++SP(235,300,55)+SP(575,295,50)+P('M300 300 Q235 300 235 355 M500 300 Q575 300 575 350',4)
++LF(150,520,150,-35)+LF(650,520,150,215)+LF(215,650,130,15)+LF(590,650,130,165)+LF(400,690,110,-90)
++P('M255 360 Q300 455 255 555 M545 360 Q500 455 545 555 M330 320 Q355 455 330 590 M470 320 Q445 455 470 590',4)
++EE(180,330,34,48,5,-25)+P('M150 305 Q180 275 215 305 Q180 325 150 305 M180 285 L180 260',5)
++EE(625,335,34,48,5,25)+P('M595 310 Q625 280 660 310 Q625 330 595 310 M625 290 L625 265',5)
++FL(400,150,30,6)+HT(400,455,30)+ST(300,455,20)+ST(500,455,20)+WV(120,680,720,18,7),
+cherry:ORN()
++P('M60 180 Q300 250 520 390 Q650 470 745 455 M520 390 Q600 330 690 320 M360 300 Q420 215 520 185 M250 255 Q300 350 285 445',8)
++P('M90 195 Q320 270 525 405 M545 375 Q625 330 690 335 M375 285 Q435 225 505 200',4)
++FL(215,300,72,5)+FL(430,235,82,5)+FL(610,375,76,5)+FL(330,465,64,5)+FL(665,215,54,5)+FL(140,470,52,5)
++EE(520,540,34,52,5,25)+EE(380,620,30,48,5,-20)+EE(620,620,28,44,5,35)+EE(240,640,26,42,5,-30)
++P('M520 495 Q535 525 520 555 M380 578 Q368 605 382 632 M620 582 Q632 608 618 632',4)
++LF(470,330,95,-40)+LF(285,375,85,160)+LF(700,470,90,200)+DT(120,150,6)+DT(720,120,6)+HT(400,700,22)+ST(170,690,24)+ST(640,700,24),
+julgran:ORN()
++ST(400,85,42)+P('M400 125 L400 165',6)
++P('M400 150 L520 320 Q455 295 470 350 L575 500 Q500 470 525 530 L640 665 Q400 720 160 665 L275 530 Q300 470 225 500 L330 350 Q345 295 280 320 Z',7)
++SC(300,500,320,38,5)+SC(250,550,485,42,6)+SC(195,605,650,46,7)
++WV(315,485,285,24,4)+WV(265,535,450,28,5)+WV(215,585,610,30,6)
++CC(360,255,20,5)+CC(450,300,18,5)+CC(320,415,21,5)+CC(480,430,20,5)+CC(400,500,22,5)+CC(285,570,20,5)+CC(520,575,21,5)+CC(400,620,20,5)
++HT(360,255,10)+ST(450,300,11)+GM(320,415,12)+HT(480,430,10)+ST(400,500,12)+GM(285,570,11)+HT(520,575,10)+ST(400,620,11)
++P('M365 690 L365 745 L435 745 L435 690 M345 745 L455 745',6)
++RR(150,675,105,75,8)+P('M150 712 L255 712 M202 675 L202 750',5)+BW(202,665,28)
++RR(550,675,105,75,8)+P('M550 712 L655 712 M602 675 L602 750',5)+BW(602,665,28)
++DT(180,220,6)+DT(625,220,6)+DT(150,420,6)+DT(655,420,6)+FL(400,390,26,6),
+reindeer:ORN()
++P('M320 230 Q240 150 150 165 Q215 205 205 265 Q150 250 120 300 Q200 315 250 285 Q235 350 285 390 M480 230 Q560 150 650 165 Q585 205 595 265 Q650 250 680 300 Q600 315 550 285 Q565 350 515 390',7)
++P('M300 205 Q235 175 185 190 M500 205 Q565 175 615 190 M265 300 Q225 335 245 375 M535 300 Q575 335 555 375',4)
++EE(245,360,58,92,6,-28)+EE(555,360,58,92,6,28)+EE(248,365,30,58,4,-28)+EE(552,365,30,58,4,28)
++P('M400 215 Q535 215 545 380 Q550 520 470 610 Q400 675 330 610 Q250 520 255 380 Q265 215 400 215 Z',7)
++EE(335,385,34,46,5)+EE(465,385,34,46,5)+CC(335,395,15,4,'#333')+CC(465,395,15,4,'#333')+DT(325,378,6)+DT(455,378,6)
++P('M295 325 Q335 300 375 325 M425 325 Q465 300 505 325',5)
++EE(400,520,72,55,6)+CC(400,505,34,6)+DT(388,492,8)+P('M400 555 Q400 590 365 595 M400 555 Q400 590 435 595',5)
++CC(300,475,24,4)+CC(500,475,24,4)+DT(330,285,7)+DT(400,265,7)+DT(470,285,7)+DT(300,545,6)+DT(500,545,6)
++P('M290 640 Q400 700 510 640 L525 700 Q400 760 275 700 Z',6)+CC(335,682,17,5)+CC(400,700,19,5)+CC(465,682,17,5)+ST(335,682,9)+HT(400,700,9)+ST(465,682,9)
++ST(140,520,26)+ST(665,520,26)+HT(155,650,20)+HT(650,650,20),
+cocoa:ORN()
++P('M300 300 Q260 220 320 165 Q370 120 330 70 M430 300 Q400 215 465 165 Q515 125 480 75 M365 300 Q345 235 390 195',6)
++P('M215 330 L585 330 L555 650 Q400 690 245 650 Z',7)+P('M585 390 Q700 385 695 485 Q690 580 565 565',7)+P('M585 430 Q650 430 648 490 Q645 545 572 535',5)
++P('M215 330 Q250 255 330 285 Q360 215 435 250 Q500 205 545 275 Q600 285 585 330 Q400 365 215 330 Z',6)
++SC(245,555,315,34,6)+RR(320,245,78,52,16)+RR(430,230,84,56,16)+P('M345 245 L345 297 M455 230 L455 286',4)
++HT(400,470,58)+HT(400,470,34)+ST(300,520,24)+ST(505,520,24)+WV(260,540,585,22,6)+WV(265,535,620,20,6)
++EE(400,700,255,42,6)+EE(400,695,175,26,4)
++P('M150 610 L235 690 M175 590 L260 675 M150 610 Q120 640 150 670 Q185 675 200 640',6)
++P('M610 600 L690 520 M635 620 L715 545 M690 520 L715 545 M665 495 L740 575',6)+ST(650,470,24)+FL(180,250,32,6)+DT(620,250,6)+DT(180,430,6),
+hostrav:ORN()
++P('M285 300 L225 115 L370 195 Q400 180 430 195 L575 115 L515 300 Q590 410 500 500 L560 660 Q400 725 240 660 L300 500 Q210 410 285 300 Z',7)
++P('M292 270 L262 165 L345 215 M508 270 L538 165 L455 215',5)+P('M300 250 L285 190 L330 220 M500 250 L515 190 L470 220',4)
++EE(335,345,34,44,5)+EE(465,345,34,44,5)+CC(335,352,14,4,'#333')+CC(465,352,14,4,'#333')+DT(326,335,6)+DT(456,335,6)
++P('M400 430 Q340 500 400 560 Q460 500 400 430 M365 470 Q400 450 435 470',6)+EE(400,475,30,22,5)+P('M400 497 Q400 525 372 530 M400 497 Q400 525 428 530',5)
++P('M310 545 L350 600 L390 560 L430 605 L470 560 L500 610 Q400 665 300 610 Z',5)
++P('M555 560 Q700 540 690 665 Q680 760 540 735 Q450 720 470 640 Q485 580 555 560 Z',7)+P('M610 600 Q665 640 630 705 Q585 735 535 705 M560 640 Q610 675 585 720',5)
++EE(330,690,62,26,5)+EE(470,690,62,26,5)+P('M305 675 L305 705 M345 672 L345 708 M445 672 L445 708 M485 675 L485 705',4)
++LF(150,500,130,-30)+LF(650,430,120,210)+LF(190,650,115,20)+LF(620,250,105,190)
++EE(165,330,30,42,5,-25)+P('M138 308 Q165 282 195 308 Q165 326 138 308',5)+FL(640,600,30,6)+DT(400,150,6),
+vantar:ORN()
++P('M150 150 Q400 260 650 150',6)+DT(275,205,7)+DT(400,228,7)+DT(525,205,7)
++P('M205 255 Q205 180 300 180 Q395 180 395 275 L205 430 Q145 390 100 440 Q65 485 130 545 L205 600 L395 650 L205 650 Z',7)
++P('M595 255 Q595 180 500 180 Q405 180 405 275 L405 650 L595 650 L595 600 L670 545 Q735 485 700 440 Q655 390 595 430 Z',7)
++RR(195,635,210,95,14)+RR(395,635,210,95,14)+P('M195 668 L405 668 M195 700 L405 700 M395 668 L605 668 M395 700 L605 700',4)
++WV(215,385,683,18,5)+WV(415,585,683,18,5)+WV(215,385,716,18,5)+WV(415,585,716,18,5)
++ST(300,360,58)+CC(300,360,82,5)+RING(300,360,108,16,5)
++HT(500,360,52)+CC(500,360,82,5)+RING(500,360,108,16,5)
++P('M240 500 Q300 535 360 500 M440 500 Q500 535 560 500 M240 545 Q300 575 360 545 M440 545 Q500 575 560 545',4)
++FL(300,255,28,6)+FL(500,255,28,6)+DT(245,300,6)+DT(355,300,6)+DT(445,300,6)+DT(555,300,6)
++ST(150,560,26)+ST(655,560,26)+HT(400,770,20)
+};
+const TPL3_SV={lily:'Lilja',gingerbread:'Pepparkaksgubbe',snowman:'Snögubbe',pumpkin:'Pumpa',cherry:'Körsbärsblom',julgran:'Julgran',reindeer:'Ren',cocoa:'Varm choklad',hostrav:'Hösträv',vantar:'Vantar'};
+
 function drawOutline(canvas,key,src){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,800,800);
 const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">'+(src||OUTLINES)[key]+'</svg>';
 const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,800,800);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
@@ -404,13 +511,17 @@ return{setTemplate:k=>drawOutline(line,k,src)}}
 const studio1=makeStudio('paint1','line1','pal1','size1','undo1','clear1','dl1','cat');
 makeStudio('paint2','line2','pal2','size2','undo2','clear2','dl2','dress');
 const studio3=makeStudio('paint3','line3','pal3','size3','undo3','clear3','dl3','fox',OUTLINES2);
-let currentTpl='cat',currentTpl2='fox';
+const studio4=makeStudio('paint4','line4','pal4','size4','undo4','clear4','dl4','lily',OUTLINES3);
+let currentTpl='cat',currentTpl2='fox',currentTpl3='lily';
 function renderTplBtns(){const box=document.getElementById('tplBtns');box.innerHTML='';
 Object.keys(OUTLINES).forEach(k=>{const b=document.createElement('button');b.textContent=TPL_SV[k]||k;if(k===currentTpl)b.className='on';
 b.onclick=()=>{currentTpl=k;studio1.setTemplate(k);renderTplBtns()};box.appendChild(b)});
 const box2=document.getElementById('tplBtns2');box2.innerHTML='';
 Object.keys(OUTLINES2).forEach(k=>{const b=document.createElement('button');b.textContent=TPL2_SV[k]||k;if(k===currentTpl2)b.className='on';
-b.onclick=()=>{currentTpl2=k;studio3.setTemplate(k);renderTplBtns()};box2.appendChild(b)})}
+b.onclick=()=>{currentTpl2=k;studio3.setTemplate(k);renderTplBtns()};box2.appendChild(b)});
+const box3=document.getElementById('tplBtns3');box3.innerHTML='';
+Object.keys(OUTLINES3).forEach(k=>{const b=document.createElement('button');b.textContent=TPL3_SV[k]||k;if(k===currentTpl3)b.className='on';
+b.onclick=()=>{currentTpl3=k;studio4.setTemplate(k);renderTplBtns()};box3.appendChild(b)})}
 const langsBox=document.getElementById('langs');
 LANGS.forEach(([code,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.lang=code;b.onclick=()=>setLang(code);langsBox.appendChild(b)});
 function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';
