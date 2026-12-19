@@ -105,7 +105,15 @@ footer .byline{color:var(--gold2)}
 .tag{color:var(--rose)}
 .eyebrow{color:var(--rose)}
 .eyebrow::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--turq);margin-left:10px;vertical-align:middle}
-</style><style>/* logo corner */header{justify-content:flex-start!important}header .brand{margin-inline-end:auto;order:-1}header nav{margin-inline-start:auto}@media(max-width:640px){header .brand{margin-inline-end:0}header nav{margin-inline-start:0}}</style></head><body>
+</style><style>/* logo corner */header{justify-content:flex-start!important}header .brand{margin-inline-end:auto;order:-1}header nav{margin-inline-start:auto}@media(max-width:640px){header .brand{margin-inline-end:0}header nav{margin-inline-start:0}}</style><style>/* Jana name — bold self-coloring, harmonious with corner logo */
+.brand b,.hero h1,footer b{font-weight:800!important;background:linear-gradient(90deg,#e88ca8,#b45a6e,#6e2b3a,#12c9c2,#b45a6e,#e88ca8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:janaNameColors 6s ease-in-out infinite alternate}
+.hero h1 em{-webkit-text-fill-color:transparent;color:transparent}
+.brand b{font-size:1.62rem;line-height:1.05;white-space:nowrap;filter:drop-shadow(0 1px 0 rgba(110,43,58,.14))}
+footer b{font-size:1.45rem}
+@keyframes janaNameColors{0%{background-position:0% 50%}50%{background-position:55% 50%}100%{background-position:100% 50%}}
+@media(max-width:560px){.brand b{font-size:1.42rem}.hero h1{font-size:clamp(3.6rem,15vw,5rem)}}
+@media(prefers-reduced-motion:reduce){.brand b,.hero h1,footer b{animation:none!important;background-position:35% 50%}}
+</style></head><body>
 <header>
 <div class="brand"><a class="brandlogo" href="https://www.ahmadhilal-design.fr/" target="_blank" rel="noopener" aria-label="Ahmad Hilal Design"><img src="logo.webp" alt="Ahmad Hilal Design" width="420" height="291"><span class="brandcap"><span class="frflag" aria-hidden="true"><i></i><i></i><i></i></span><span>Franskt företag</span></span></a><span class="brandtxt"><b>Jana Hilal</b><span class="byline">AHMAD HILAL DESIGN</span></span></div>
 <nav><a href="#gallery" data-i="n1"></a><a href="#studio" data-i="n2"></a><a href="#dress" data-i="n3"></a><a href="#about" data-i="n4"></a><a href="#upload" data-i="n5"></a></nav>
