@@ -13,6 +13,13 @@ h1,h2,h3,.brand b,footer b,.crafts,.monogram{font-family:'Snell Roundhand','Brus
 header{position:sticky;top:0;z-index:50;background:rgba(253,243,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .brand b{font-size:1.45rem;color:var(--ink)}
 .byline{display:block;font-size:.62rem;letter-spacing:4px;color:var(--gold);font-weight:700;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:12px}
+.brandlogo{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto;text-decoration:none;background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:4px 8px 5px;box-shadow:0 3px 10px rgba(110,43,58,.10)}
+.brandlogo img{width:80px;height:auto;display:block}
+.brandcap{display:inline-flex;align-items:center;gap:5px;color:var(--burgundy);font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap}
+.frflag{display:inline-flex;width:18px;height:12px;border-radius:2px;overflow:hidden;border:1px solid rgba(0,0,0,.18);flex:0 0 auto}
+.frflag i{flex:1}.frflag i:nth-child(1){background:#0055A4}.frflag i:nth-child(2){background:#fff}.frflag i:nth-child(3){background:#EF4135}
+@media (max-width:560px){.brand{gap:9px}.brandlogo{padding:3px 6px 4px}.brandlogo img{width:62px}.brandcap{font-size:10px}.frflag{width:15px;height:10px}}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-bottom:1px solid transparent;transition:.25s}
 nav a:hover{color:var(--rose);border-bottom-color:var(--gold)}
@@ -100,7 +107,7 @@ footer .byline{color:var(--gold2)}
 .eyebrow::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--turq);margin-left:10px;vertical-align:middle}
 </style></head><body>
 <header>
-<div class="brand"><b>Jana Hilal</b><span class="byline">AHMAD HILAL DESIGN</span></div>
+<div class="brand"><a class="brandlogo" href="https://www.ahmadhilal-design.fr/" target="_blank" rel="noopener" aria-label="Ahmad Hilal Design"><img src="logo.webp" alt="Ahmad Hilal Design" width="420" height="291"><span class="brandcap"><span class="frflag" aria-hidden="true"><i></i><i></i><i></i></span><span>Franskt företag</span></span></a><span class="brandtxt"><b>Jana Hilal</b><span class="byline">AHMAD HILAL DESIGN</span></span></div>
 <nav><a href="#gallery" data-i="n1"></a><a href="#studio" data-i="n2"></a><a href="#dress" data-i="n3"></a><a href="#about" data-i="n4"></a><a href="#upload" data-i="n5"></a></nav>
 <div class="langs" id="langs" style="display:none"></div>
 </header>
