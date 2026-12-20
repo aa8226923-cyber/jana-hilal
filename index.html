@@ -123,7 +123,7 @@ footer b{font-size:1.45rem}
 <div class="langs" id="langs" style="display:none"></div>
 </header>
 <style>
-.heroStrip{position:relative;height:clamp(250px,44vw,380px);overflow:hidden;background:#4a1420;border-bottom:2px solid #12c9c2}
+.heroStrip{position:relative;height:clamp(250px,44vw,380px);overflow:hidden;background:#4a1420 url(poster.jpg) center/cover no-repeat;border-bottom:2px solid #12c9c2}
 .heroStrip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .heroStrip .hovl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,20,32,.52),rgba(110,43,58,.22) 45%,rgba(74,20,32,.70))}
 .heroStrip .hcap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fdf3f1;z-index:2}
@@ -133,7 +133,7 @@ footer b{font-size:1.45rem}
 .heroStrip .hcredit{position:absolute;bottom:8px;left:14px;z-index:3;margin:0;font-size:10px;color:rgba(253,243,241,.78)}
 </style>
 <section class="heroStrip" aria-label="Jana Hilal">
-<video id="heroVid" muted loop playsinline preload="metadata" poster="poster.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
+<video id="heroVid" autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
 <div class="hovl"></div>
 <div class="hcap"><b>Jana Hilal</b><span>Teckning · Stickning · Sömnad</span></div>
 <button class="hbtn" id="heroBtn" type="button" aria-label="Pausa videon">❚❚</button>
@@ -145,7 +145,10 @@ var v=document.getElementById("heroVid"),b=document.getElementById("heroBtn");
 function label(){var paused=v.paused;b.textContent=paused?"▶":"❚❚";b.setAttribute("aria-label",paused?"Spela videon":"Pausa videon")}
 b.addEventListener("click",function(){if(v.paused){v.play()}else{v.pause()}setTimeout(label,60)});
 v.addEventListener("play",label);v.addEventListener("pause",label);
-if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay")}else{v.play().catch(function(){})}
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,userPaused=false;
+b.addEventListener("click",function(){userPaused=v.paused===false});
+function tryPlay(){if(!reduced&&!userPaused&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+if(reduced){v.removeAttribute("autoplay");v.pause()}else{tryPlay();v.addEventListener("canplay",tryPlay);v.addEventListener("loadeddata",tryPlay);window.addEventListener("pageshow",tryPlay);document.addEventListener("visibilitychange",function(){if(!document.hidden)tryPlay()})}
 label();
 })();
 </script>
@@ -656,7 +659,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 
 /* Subtle fade-in */
 (function(){
-  var els=document.querySelectorAll('section,.card,.studio,.about .txt');
+  var els=document.querySelectorAll('section:not(.heroStrip),.card,.studio,.about .txt');
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){return}
   els.forEach(function(el){el.classList.add('reveal')});
   var io=new IntersectionObserver(function(entries){
