@@ -122,6 +122,33 @@ footer b{font-size:1.45rem}
 <nav><a href="#gallery" data-i="n1"></a><a href="#studio" data-i="n2"></a><a href="#dress" data-i="n3"></a><a href="#about" data-i="n4"></a><a href="#upload" data-i="n5"></a></nav>
 <div class="langs" id="langs" style="display:none"></div>
 </header>
+<style>
+.heroStrip{position:relative;height:clamp(250px,44vw,380px);overflow:hidden;background:#4a1420;border-bottom:2px solid #12c9c2}
+.heroStrip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heroStrip .hovl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,20,32,.52),rgba(110,43,58,.22) 45%,rgba(74,20,32,.70))}
+.heroStrip .hcap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fdf3f1;z-index:2}
+.heroStrip .hcap b{font-family:'Snell Roundhand','Brush Script MT','Segoe Script','Apple Chancery',cursive;font-style:italic;font-weight:500;font-size:clamp(40px,8vw,68px);line-height:1.1;text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.heroStrip .hcap span{margin-top:6px;font-size:clamp(12px,2.4vw,16px);letter-spacing:.28em;text-transform:uppercase;color:#f6cfc5;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.heroStrip .hbtn{position:absolute;bottom:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #f3b8c6;background:rgba(74,20,32,.72);color:#fdf3f1;font-size:15px;cursor:pointer}
+.heroStrip .hcredit{position:absolute;bottom:8px;left:14px;z-index:3;margin:0;font-size:10px;color:rgba(253,243,241,.78)}
+</style>
+<section class="heroStrip" aria-label="Jana Hilal">
+<video id="heroVid" muted loop playsinline preload="metadata" poster="poster.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
+<div class="hovl"></div>
+<div class="hcap"><b>Jana Hilal</b><span>Teckning · Stickning · Sömnad</span></div>
+<button class="hbtn" id="heroBtn" type="button" aria-label="Pausa videon">❚❚</button>
+<p class="hcredit">Video: Coverr</p>
+</section>
+<script>
+(function(){
+var v=document.getElementById("heroVid"),b=document.getElementById("heroBtn");
+function label(){var paused=v.paused;b.textContent=paused?"▶":"❚❚";b.setAttribute("aria-label",paused?"Spela videon":"Pausa videon")}
+b.addEventListener("click",function(){if(v.paused){v.play()}else{v.pause()}setTimeout(label,60)});
+v.addEventListener("play",label);v.addEventListener("pause",label);
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay")}else{v.play().catch(function(){})}
+label();
+})();
+</script>
 <div class="hero">
 
 <span class="eyebrow" data-i="badge"></span><svg class="lily" viewBox="0 0 120 90" fill="none" stroke="#6e2b3a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M60 78 C58 58 56 40 60 18 C66 38 66 58 60 78Z"/><path d="M60 78 C46 64 34 52 24 30 C42 38 54 54 60 78Z"/><path d="M60 78 C74 64 86 52 96 30 C78 38 66 54 60 78Z"/><path d="M60 78 C44 74 28 74 12 82 C30 88 48 86 60 78Z"/><path d="M60 78 C76 74 92 74 108 82 C90 88 72 86 60 78Z"/><path d="M60 70 C58 58 54 50 48 44 M60 70 C60 56 60 48 60 40 M60 70 C62 58 66 50 72 44" stroke="#b45a6e"/><circle cx="48" cy="42" r="2.2" fill="#12c9c2" stroke="none"/><circle cx="60" cy="38" r="2.2" fill="#12c9c2" stroke="none"/><circle cx="72" cy="42" r="2.2" fill="#12c9c2" stroke="none"/></svg><div class="orn">ᥫ᭡. ⋆.˚𓍢ִ໋🌷͙֒ .˚❀༘⋆</div><h1>Jana <em>Hilal</em></h1><p data-i="hero"></p>
